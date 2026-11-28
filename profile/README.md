@@ -27,10 +27,10 @@ Libraries written and maintained by our founder, [George Drakos](https://github.
 |---|---|
 | [ABAP Cloud Logger](https://github.com/greltel/abap-cloud-logger) | Fluent, unit-tested logging for ABAP Cloud (S/4HANA, SAP BTP) on top of `CL_BALI_LOG` |
 | [ABAP Test Kit](https://github.com/greltel/abap-test-kit) | Test doubles and spies for ABAP Unit, with failure messages a developer can read |
+| [ABAP Cloud Utilities](https://github.com/greltel/abap-cloud-utilities) | Utility library for ABAP for Cloud Development |
 | [SALVage](https://github.com/greltel/salvage) | Fluent wrapper around `CL_SALV_TABLE` |
 | [IDoctor](https://github.com/greltel/IDoctor) | Object-oriented reading and changing of IDocs |
 | [ABAP Point Gate](https://github.com/greltel/abap-point-gate) | Framework for switchable, traceable enhancements |
-| [ABAP Cloud Utilities](https://github.com/greltel/abap-cloud-utilities) | Utility library for ABAP for Cloud Development |
 | [ABAP Form Translator](https://github.com/greltel/abap-form-translator) | Runtime translation of SAP form labels, maintained in a Fiori Elements app — no SE63, no transport for a changed label |
 | [ABAP Dynamic Assignment](https://github.com/greltel/abap-dynamic-assignment) | Runtime parameter framework for ABAP Cloud: variables, ranges and mappings maintained in a Fiori app instead of hardcoded values or TVARVC |
 
