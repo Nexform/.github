@@ -1,10 +1,21 @@
-"""Regenerate the Open source table in profile/README.md from each repo's About description."""
+"""Regenerate the Products and Open source tables in profile/README.md.
+
+Descriptions come from each repository's About field. For products, the latest
+release tag is linked as well (or "Pre-release" if the repo has no release yet).
+"""
+import html
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 
-REPOS = [
+PRODUCTS = [
+    ("Clean Core Readiness", "Nexform/clean-core-readiness"),
+    ("Bill of Exchange Manager", "Nexform/bill-of-exchange-manager"),
+]
+
+OPEN_SOURCE = [
     ("ABAP Cloud Logger", "greltel/abap-cloud-logger"),
     ("ABAP Test Kit", "greltel/abap-test-kit"),
     ("ABAP Cloud Utilities", "greltel/abap-cloud-utilities"),
@@ -15,37 +26,77 @@ REPOS = [
     ("ABAP Dynamic Assignment", "greltel/abap-dynamic-assignment"),
 ]
 
-START, END = "<!-- OSS:START -->", "<!-- OSS:END -->"
 README = "profile/README.md"
 
 
-def description(full_name):
+def api(path):
+    """GET https://api.github.com/<path>; returns parsed JSON, or None on 404."""
     req = urllib.request.Request(
-        f"https://api.github.com/repos/{full_name}",
+        f"https://api.github.com/{path}",
         headers={
             "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
             "Accept": "application/vnd.github+json",
         },
     )
-    with urllib.request.urlopen(req) as r:
-        desc = json.load(r).get("description") or ""
-    return desc.replace("|", "\\|").strip()
+    try:
+        with urllib.request.urlopen(req) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+
+
+def description(full_name):
+    repo = api(f"repos/{full_name}")
+    if repo is None:
+        raise SystemExit(f"Repository not found or not public: {full_name}")
+    return (repo.get("description") or "").strip()
+
+
+def release_suffix(full_name):
+    """Italic release link (latest release incl. pre-releases), or 'Pre-release'."""
+    releases = api(f"repos/{full_name}/releases?per_page=1") or []
+    if not releases:
+        return "<em>Pre-release</em>"
+    rel = releases[0]
+    tag = html.escape(rel["tag_name"])
+    link = f'<a href="{html.escape(rel["html_url"])}">{tag}</a>'
+    return f"<em>{link}{' (pre-release)' if rel.get('prerelease') else ''}</em>"
+
+
+def build_table(repos, with_release=False):
+    rows = [
+        '<table width="100%">',
+        '<tr><th width="25%">Repository</th><th>What it is</th></tr>',
+    ]
+    for name, full_name in repos:
+        text = html.escape(description(full_name))
+        if with_release:
+            text = f"{text} {release_suffix(full_name)}"
+        rows.append(
+            f'<tr><td><a href="https://github.com/{full_name}">{html.escape(name)}</a></td>'
+            f"<td>{text}</td></tr>"
+        )
+    rows.append("</table>")
+    return "\n".join(rows)
+
+
+def replace_section(text, marker, content):
+    start, end = f"<!-- {marker}:START -->", f"<!-- {marker}:END -->"
+    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
+    if not pattern.search(text):
+        raise SystemExit(f"Markers {start} / {end} not found in {README}")
+    return pattern.sub(lambda m: f"{start}\n{content}\n{end}", text)
 
 
 def main():
-    rows = ["| Repository | What it is |", "|---|---|"]
-    for name, full_name in REPOS:
-        rows.append(f"| [{name}](https://github.com/{full_name}) | {description(full_name)} |")
-    table = "\n".join(rows)
-
     with open(README, encoding="utf-8") as f:
         text = f.read()
 
-    pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
-    if not pattern.search(text):
-        raise SystemExit(f"Markers {START} / {END} not found in {README}")
+    new = replace_section(text, "PRODUCTS", build_table(PRODUCTS, with_release=True))
+    new = replace_section(new, "OSS", build_table(OPEN_SOURCE))
 
-    new = pattern.sub(lambda m: f"{START}\n{table}\n{END}", text)
     if new != text:
         with open(README, "w", encoding="utf-8") as f:
             f.write(new)
