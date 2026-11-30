@@ -14,8 +14,6 @@ Nexform Consulting helps organisations build, extend, and run SAP systems the ri
 
 ## Products
 
-| Repository | What it is |
-
 <!-- PRODUCTS:START -->
 <table width="100%">
 <tr><th width="25%">Repository</th><th>What it is</th></tr>
