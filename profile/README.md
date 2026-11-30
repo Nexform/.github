@@ -24,6 +24,16 @@ Nexform Consulting helps organisations build, extend, and run SAP systems the ri
 Οpen-source ABAP libraries by Nexform, written and maintained by [George Drakos](https://github.com/greltel). All of them are installed with abapGit and tested off-stack in GitHub Actions.
 
 <!-- OSS:START -->
+| Repository | What it is |
+|---|---|
+| [ABAP Cloud Logger](https://github.com/greltel/abap-cloud-logger) | Fluent, unit-tested application logging library for ABAP Cloud. Clean Core ready for S/4HANA and SAP BTP. |
+| [ABAP Test Kit](https://github.com/greltel/abap-test-kit) | Readable stubs, spies and mocks for ABAP Unit. ABAP Cloud, released APIs only. |
+| [ABAP Cloud Utilities](https://github.com/greltel/abap-cloud-utilities) | A collection of reusable, Cloud-ready ABAP utility classes for modern SAP development and Clean Core. |
+| [SALVage](https://github.com/greltel/salvage) | Fluent, one-chain wrapper around CL_SALV_TABLE for classic ABAP reports |
+| [IDoctor](https://github.com/greltel/IDoctor) | ABAP library that turns IDocs into an object tree: build, load, change, validate and save. |
+| [ABAP Point Gate](https://github.com/greltel/abap-point-gate) | ABAP Cloud-ready framework for isolating ABAP exit points. |
+| [ABAP Form Translator](https://github.com/greltel/abap-form-translator) | ABAP Cloud-ready tool for SAP form translations. |
+| [ABAP Dynamic Assignment](https://github.com/greltel/abap-dynamic-assignment) | ABAP Cloud-ready framework for dynamic variant assignment |
 <!-- OSS:END -->
 
 ## How we work
