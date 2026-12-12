@@ -29,7 +29,7 @@ Nexform Consulting helps organisations build, extend, and run SAP systems the ri
 <!-- OSS:START -->
 <table width="100%">
 <tr><th width="25%">Repository</th><th>What it is</th></tr>
-<tr><td><a href="https://github.com/greltel/abap-cloud-logger">ABAP Cloud Logger</a></td><td>Fluent, unit-tested application logging library for ABAP Cloud. Clean Core ready for S/4HANA and SAP BTP.</td></tr>
+<tr><td><a href="https://github.com/greltel/abap-cloud-logger">ABAP Cloud Logger</a></td><td>Fluent, unit-tested application logging library for ABAP Cloud. Released APIs only, built for S/4HANA 2023 and above and the SAP BTP ABAP Environment.</td></tr>
 <tr><td><a href="https://github.com/greltel/abap-test-kit">ABAP Test Kit</a></td><td>Readable stubs, spies and mocks for ABAP Unit. ABAP Cloud, released APIs only.</td></tr>
 <tr><td><a href="https://github.com/greltel/abap-cloud-utilities">ABAP Cloud Utilities</a></td><td>A collection of reusable, Cloud-ready ABAP utility classes for modern SAP development and Clean Core.</td></tr>
 <tr><td><a href="https://github.com/greltel/salvage">SALVage</a></td><td>Fluent, one-chain wrapper around CL_SALV_TABLE for classic ABAP reports</td></tr>
