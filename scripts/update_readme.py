@@ -12,6 +12,7 @@ import urllib.request
 
 PRODUCTS = [
     ("Clean Core Readiness", "Nexform/clean-core-readiness"),
+    ("RAP Lens", "Nexform/rap-lens"),
     ("Bill of Exchange Manager", "Nexform/bill-of-exchange-manager"),
 ]
 
