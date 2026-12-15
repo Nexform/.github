@@ -25,7 +25,7 @@ Nexform Consulting helps organisations build, extend, and run SAP systems the ri
 
 ## Open source
 
-Οpen-source ABAP libraries by Nexform, written and maintained by [George Drakos](https://github.com/greltel). All of them are installed with abapGit and tested off-stack in GitHub Actions.
+Open source ABAP libraries by Nexform, written and maintained by [George Drakos](https://github.com/greltel). All of them are installed with abapGit and tested off-stack in GitHub Actions.
 
 <!-- OSS:START -->
 <table width="100%">
