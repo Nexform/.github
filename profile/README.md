@@ -18,7 +18,7 @@ Nexform Consulting helps organisations build, extend, and run SAP systems the ri
 <table width="100%">
 <tr><th width="25%">Repository</th><th>What it is</th></tr>
 <tr><td><a href="https://github.com/Nexform/clean-core-readiness">Clean Core Readiness</a></td><td>Open-source ABAP tool that reads ATC clean core results and usage data and reports custom code by clean core level (A–D). <em><a href="https://github.com/Nexform/clean-core-readiness/releases/tag/v1.1.0">v1.1.0</a></em></td></tr>
-<tr><td><a href="https://github.com/Nexform/rap-lens">RAP Lens</a></td><td>Open-source tool for ABAP RAP developers in ABAP Development Tools for Eclipse: a flow map of the determinations, validations, actions and side effects of a business object, plus RAP-specific lint. Read-only. <em><a href="https://github.com/Nexform/rap-lens/releases/tag/v0.1.0">v0.1.0</a></em></td></tr>
+<tr><td><a href="https://github.com/Nexform/rap-lens">RAP Lens</a></td><td>Open-source tool for ABAP RAP developers in ABAP Development Tools for Eclipse: a flow map of the determinations, validations, actions and side effects of a business object, plus RAP-specific lint. Read-only. <em><a href="https://github.com/Nexform/rap-lens/releases/tag/v0.1.0">v0.1.0</a></em> <em>&middot; <a href="https://marketplace.eclipse.org/content/rap-lens">Eclipse Marketplace</a></em></td></tr>
 <tr><td><a href="https://github.com/Nexform/bill-of-exchange-manager">Bill of Exchange Manager</a></td><td>Clean-core RAP tool for migrating and managing cheques / bills of exchange in SAP S/4HANA Public Cloud, Private Edition &amp; on-premise (Greek market). <em>Pre-release</em></td></tr>
 </table>
 <!-- PRODUCTS:END -->
