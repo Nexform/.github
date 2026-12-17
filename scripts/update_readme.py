@@ -1,7 +1,8 @@
 """Regenerate the Products and Open source tables in profile/README.md.
 
 Descriptions come from each repository's About field. For products, the latest
-release tag is linked as well (or "Pre-release" if the repo has no release yet).
+release tag is linked as well (or "Pre-release" if the repo has no release yet),
+followed by the install links in PRODUCT_LINKS.
 """
 import html
 import json
@@ -15,6 +16,13 @@ PRODUCTS = [
     ("RAP Lens", "Nexform/rap-lens"),
     ("Bill of Exchange Manager", "Nexform/bill-of-exchange-manager"),
 ]
+
+# Where a product is installed from, shown after its release.
+PRODUCT_LINKS = {
+    "Nexform/rap-lens": [
+        ("Eclipse Marketplace", "https://marketplace.eclipse.org/content/rap-lens"),
+    ],
+}
 
 OPEN_SOURCE = [
     ("ABAP Cloud Logger", "greltel/abap-cloud-logger"),
@@ -66,6 +74,15 @@ def release_suffix(full_name):
     return f"<em>{link}{' (pre-release)' if rel.get('prerelease') else ''}</em>"
 
 
+def links_suffix(full_name):
+    """Italic install links of a product, or an empty string."""
+    links = [
+        f'<a href="{html.escape(url)}">{html.escape(label)}</a>'
+        for label, url in PRODUCT_LINKS.get(full_name, [])
+    ]
+    return f" <em>&middot; {' &middot; '.join(links)}</em>" if links else ""
+
+
 def build_table(repos, with_release=False):
     rows = [
         '<table width="100%">',
@@ -74,7 +91,7 @@ def build_table(repos, with_release=False):
     for name, full_name in repos:
         text = html.escape(description(full_name))
         if with_release:
-            text = f"{text} {release_suffix(full_name)}"
+            text = f"{text} {release_suffix(full_name)}{links_suffix(full_name)}"
         rows.append(
             f'<tr><td><a href="https://github.com/{full_name}">{html.escape(name)}</a></td>'
             f"<td>{text}</td></tr>"
