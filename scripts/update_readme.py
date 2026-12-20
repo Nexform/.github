@@ -21,6 +21,8 @@ PRODUCTS = [
 PRODUCT_LINKS = {
     "Nexform/rap-lens": [
         ("Eclipse Marketplace", "https://marketplace.eclipse.org/content/rap-lens"),
+        ("VS Code Marketplace", "https://marketplace.visualstudio.com/items?itemName=nexform-consulting.rap-lens"),
+        ("Open VSX", "https://open-vsx.org/extension/nexform-consulting/rap-lens"),
     ],
 }
 
