@@ -27,6 +27,7 @@ PRODUCT_LINKS = {
 }
 
 OPEN_SOURCE = [
+    ("ABAP Mutation Testing", "greltel/abap-mutation-testing"),
     ("ABAP Cloud Logger", "greltel/abap-cloud-logger"),
     ("ABAP Test Kit", "greltel/abap-test-kit"),
     ("ABAP Cloud Utilities", "greltel/abap-cloud-utilities"),
