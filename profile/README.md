@@ -25,11 +25,12 @@ Nexform Consulting helps organisations build, extend, and run SAP systems the ri
 
 ## Open source
 
-Open source ABAP libraries by Nexform, written and maintained by [George Drakos](https://github.com/greltel). All of them are installed with abapGit and tested off-stack in GitHub Actions.
+Open source ABAP libraries and developer tools by Nexform, written and maintained by [George Drakos](https://github.com/greltel). The libraries are installed with abapGit and tested off-stack in GitHub Actions.
 
 <!-- OSS:START -->
 <table width="100%">
 <tr><th width="25%">Repository</th><th>What it is</th></tr>
+<tr><td><a href="https://github.com/greltel/abap-mutation-testing">ABAP Mutation Testing</a></td><td>GitHub Action for mutation testing: shows which changes to your ABAP code your unit tests do not notice. Runs off-stack, without an SAP system.</td></tr>
 <tr><td><a href="https://github.com/greltel/abap-cloud-logger">ABAP Cloud Logger</a></td><td>Fluent, unit-tested application logging library for ABAP Cloud. Released APIs only, built for S/4HANA 2023 and above and the SAP BTP ABAP Environment.</td></tr>
 <tr><td><a href="https://github.com/greltel/abap-test-kit">ABAP Test Kit</a></td><td>Readable stubs, spies and mocks for ABAP Unit. ABAP Cloud, released APIs only.</td></tr>
 <tr><td><a href="https://github.com/greltel/abap-cloud-utilities">ABAP Cloud Utilities</a></td><td>A collection of reusable, Cloud-ready ABAP utility classes for modern SAP development and Clean Core.</td></tr>
